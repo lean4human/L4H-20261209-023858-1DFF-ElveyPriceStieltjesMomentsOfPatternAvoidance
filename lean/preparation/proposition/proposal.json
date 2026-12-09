@@ -1,0 +1,93 @@
+{
+  "clauses": [
+    {
+      "excerpt": "A permutation contains $\\sigma$ if some subsequence at strictly increasing positions has the same relative order as $\\sigma$. The positions may have gaps.",
+      "id": "classical-containment",
+      "lean_fragment": "def ElveyPrice.Contains {k n : ℕ} (σ : Equiv.Perm (Fin k)) (π : Equiv.Perm (Fin n)) : Prop :=\n  ∃ positions : Fin k ↪o Fin n,\n    ∀ i j, π (positions i) < π (positions j) ↔ σ i < σ j",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For each $n\\ge 0$, let $a_n=|\\operatorname{Av}_n(\\sigma)|$, the number of permutations in $S_n$ that avoid $\\sigma$.",
+      "id": "avoidance-count",
+      "lean_fragment": "noncomputable def ElveyPrice.avoidanceCount {k : ℕ} (σ : Equiv.Perm (Fin k)) (n : ℕ) : ℕ :=\n  Nat.card {π : Equiv.Perm (Fin n) // ¬ ElveyPrice.Contains σ π}",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "does there exist a nonnegative Borel measure $\\mu$ supported on $[0,\\infty)$ whose $n$th moment equals $a_n$ for every $n\\ge 0$?",
+      "id": "stieltjes-moments",
+      "lean_fragment": "def ElveyPrice.IsStieltjesMomentSequence (a : ℕ → ℕ) : Prop :=\n  ∃ μ : Measure ℝ, μ (Set.Iio 0) = 0 ∧\n    ∀ n : ℕ, Integrable (fun x : ℝ => x ^ n) μ ∧\n      (∫ x : ℝ, x ^ n ∂μ) = (a n : ℝ)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Fix a single classical permutation pattern $\\sigma\\in S_k$ of length $k\\ge 2$.",
+      "id": "universal-question",
+      "lean_fragment": "def wishpool_target_prop : Prop :=\n  ∀ (k : ℕ), 2 ≤ k → ∀ σ : Equiv.Perm (Fin k),\n    ElveyPrice.IsStieltjesMomentSequence (ElveyPrice.avoidanceCount σ)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-ad863acfe36f0ba9f28cc9ffc7f6f656cce730d5",
+  "reading": {
+    "en": {
+      "contribution": "For every single classical pattern of length at least two, the registered proposition asks for one nonnegative Borel measure on [0, ∞) representing all avoidance counts, starting at size zero.",
+      "credit": "Andrew Elvey Price posed the question in his University of Melbourne doctoral thesis (2018), §6.3.2, p. 227. Jinting Liang and Bruce E. Sagan restated it as Question 8.7 and Vincent Vatter restated it as Question 2.7. The thesis and Bostan, Elvey Price, Guttmann and Maillard give written results for specific pattern families.",
+      "motivation": "A measure representation would give log-convexity and nonnegative Hankel minors for the enumeration of every principal permutation class.",
+      "statement": "Fix a single classical permutation pattern $\\sigma\\in S_k$ of length $k\\ge 2$. For each $n\\ge 0$, let $a_n=|\\operatorname{Av}_n(\\sigma)|$, the number of permutations in $S_n$ that avoid $\\sigma$. Is $(a_n)_{n\\ge 0}$ always a Stieltjes moment sequence? In other words, for every such $\\sigma$, does there exist a nonnegative Borel measure $\\mu$ supported on $[0,\\infty)$ whose $n$th moment equals $a_n$ for every $n\\ge 0$? The required identity is\n$$\na_n=\\int_{[0,\\infty)} x^n\\,d\\mu(x)\\qquad(n\\ge 0)\n$$",
+      "title": "Elvey Price’s question on Stieltjes moments of permutation avoidance counts"
+    },
+    "zh": {
+      "contribution": "对每个长度至少为二的经典禁形，登记命题要求存在一个支撑在非负半轴上的非负 Borel 测度，其各阶矩等于从大小零开始的规避计数。",
+      "credit": "Andrew Elvey Price 在 2018 年墨尔本大学博士论文第 6.3.2 节第 227 页提出此问。Jinting Liang 与 Bruce E. Sagan 将其重述为问题 8.7，Vincent Vatter 将其重述为问题 2.7。博士论文以及 Bostan、Elvey Price、Guttmann 和 Maillard 的论文给出了特定禁形族的书面结果。",
+      "motivation": "若能得到这样的测度表示，每个单一禁形规避计数序列都满足对数凸性，其 Hankel 矩阵的各个子式均非负。",
+      "statement": "固定一个长度为 $k\\ge 2$ 的经典排列禁形 $\\sigma\\in S_k$。对每个 $n\\ge 0$，令 $a_n=|\\operatorname{Av}_n(\\sigma)|$ 为 $S_n$ 中规避 $\\sigma$ 的排列数。序列 $(a_n)_{n\\ge 0}$ 总是 Stieltjes 矩序列吗？也就是说，对每个这样的 $\\sigma$，是否都存在支撑在 $[0,\\infty)$ 上的非负 Borel 测度 $\\mu$，使得它的每个 $n$ 阶矩都等于 $a_n$？所求等式为\n$$\na_n=\\int_{[0,\\infty)} x^n\\,d\\mu(x)\\qquad(n\\ge 0)\n$$",
+      "title": "Elvey Price 的经典禁形规避计数的 Stieltjes 矩问题"
+    }
+  },
+  "repository": "lean4human/L4H-20261209-023858-1DFF-ElveyPriceStieltjesMomentsOfPatternAvoidance",
+  "review_scope": {
+    "boundary_cases": "k starts at two. n starts at zero, with the empty permutation contributing one and fixing measure mass one. The support includes zero.",
+    "correspondence": {
+      "conclusion": "For each pattern there is a single nonnegative Borel measure, concentrated on [0, ∞), representing the counts as all of its power moments.",
+      "correspondence": "The two published languages, the frozen manuscript and the official Lean target agree with the original thesis question and the Liang–Sagan restatement. The separate variables k and n express the two roles of the index written n in Question 8.7.",
+      "definitions": "Classical containment uses increasing positions with preservation of relative order. The cardinality of its complement in Sₙ gives the avoidance sequence. The nonnegative-support measure formulation is Theorem 6.1(a) in the thesis and immediately precedes Question 8.7.",
+      "hypotheses": "Each fixed classical pattern is a permutation of a size k ≥ 2, and sizes n range over all nonnegative integers.",
+      "reviewer": "site-review-JclDQmkJmXeIkvKiLuqk-3GCi9NXZ0Y7qjIO-JAEHNE",
+      "scope": "The universal Question 8.7 includes Conjecture 6.10 of the thesis as the instance 1324. Liang–Sagan Questions 8.6(a) and 8.6(b) concern ordered pinnacle fibres. Conjecture 8.8 concerns unsigned Stirling numbers of the first kind.",
+      "source_statement": "Elvey Price, Selected Problems in Enumerative Combinatorics, September 2018, §6.3.2, printed p. 227 (PDF page 235). Liang–Sagan, arXiv:2408.02782v2, §8.2, Question 8.7, printed and PDF p. 35."
+    },
+    "dependencies": "The target uses Mathlib finite permutations and real measure integration. The source review uses the 2018 thesis, the fixed Liang–Sagan v2 restatement and Vatter v4.",
+    "domains": "Finite permutations of size k or n, natural-number avoidance counts and nonnegative Borel measures on the real line with zero mass below zero.",
+    "nonvacuity": "Pattern 12 qualifies and has count one at every size. The compiled check gives its unit point-mass representation.",
+    "preparer": "site-publication-ad863acfe36f0ba9f28cc9ffc7f6f656cce730d5",
+    "reviewer": "site-review-JclDQmkJmXeIkvKiLuqk-3GCi9NXZ0Y7qjIO-JAEHNE",
+    "source_sha256": "c6cdabe2e0b68e09cf70f38aa92ee6c8f70a9fee583e4df187c94676945671c0",
+    "target_digest": "afae138e5e1901c5db44800b80eb7b56828142978882ab7622f901b6234599f4"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Andrew Elvey Price"
+    ],
+    "locator": "Liang–Sagan, arXiv:2408.02782v2, §8.2, Question 8.7, p. 35. Classical containment is defined in §6.3, p. 23. Question 8.7 credits Elvey Price [Elv18].",
+    "path": "README.md",
+    "prior_credit": "Liang and Sagan credit Andrew Elvey Price for posing the question in his 2018 thesis. They report affirmative cases for pattern lengths two through four apart from the class with the same avoidance counts as 1324, for which they give no answer.",
+    "revision": "ad863acfe36f0ba9f28cc9ffc7f6f656cce730d5",
+    "sha256": "c6cdabe2e0b68e09cf70f38aa92ee6c8f70a9fee583e4df187c94676945671c0"
+  },
+  "source_digest": "c6cdabe2e0b68e09cf70f38aa92ee6c8f70a9fee583e4df187c94676945671c0",
+  "sources": {
+    "README.md": {
+      "sha256": "c6cdabe2e0b68e09cf70f38aa92ee6c8f70a9fee583e4df187c94676945671c0"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.Data.Fintype.Perm\nimport Mathlib.MeasureTheory.Integral.Bochner.Basic\n\nopen MeasureTheory\n\n/-- A classical occurrence selects increasing positions and preserves relative value order. -/\ndef ElveyPrice.Contains {k n : ℕ} (σ : Equiv.Perm (Fin k)) (π : Equiv.Perm (Fin n)) : Prop :=\n  ∃ positions : Fin k ↪o Fin n,\n    ∀ i j, π (positions i) < π (positions j) ↔ σ i < σ j\n\nnoncomputable def ElveyPrice.avoidanceCount {k : ℕ} (σ : Equiv.Perm (Fin k)) (n : ℕ) : ℕ :=\n  Nat.card {π : Equiv.Perm (Fin n) // ¬ ElveyPrice.Contains σ π}\n\n/-- A nonnegative Borel measure on the real line is concentrated on `[0, ∞)`\nwhen it gives the negative half-line measure zero. -/\ndef ElveyPrice.IsStieltjesMomentSequence (a : ℕ → ℕ) : Prop :=\n  ∃ μ : Measure ℝ, μ (Set.Iio 0) = 0 ∧\n    ∀ n : ℕ, Integrable (fun x : ℝ => x ^ n) μ ∧\n      (∫ x : ℝ, x ^ n ∂μ) = (a n : ℝ)\n\n/-- Elvey Price's question as stated in Liang–Sagan, Question 8.7. -/\ndef wishpool_target_prop : Prop :=\n  ∀ (k : ℕ), 2 ≤ k → ∀ σ : Equiv.Perm (Fin k),\n    ElveyPrice.IsStieltjesMomentSequence (ElveyPrice.avoidanceCount σ)\n",
+    "state": "preparing",
+    "target_digest": "afae138e5e1901c5db44800b80eb7b56828142978882ab7622f901b6234599f4"
+  },
+  "target_id": "proposition"
+}

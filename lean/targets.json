@@ -24,6 +24,30 @@
           "value": "肯定答案将把每个由单一禁形定义的排列类的计数表示为同一个测度的各阶矩，并推出每个计数序列的对数凸性及其 Hankel 矩阵所有子式的非负性。"
         }
       },
+      "review": {
+        "boundary_cases": "k starts at two. n starts at zero, with the empty permutation contributing one and fixing measure mass one. The support includes zero.",
+        "correspondence": {
+          "conclusion": "For each pattern there is a single nonnegative Borel measure, concentrated on [0, ∞), representing the counts as all of its power moments.",
+          "correspondence": "The two published languages, the frozen manuscript and the official Lean target agree with the original thesis question and the Liang–Sagan restatement. The separate variables k and n express the two roles of the index written n in Question 8.7.",
+          "definitions": "Classical containment uses increasing positions with preservation of relative order. The cardinality of its complement in Sₙ gives the avoidance sequence. The nonnegative-support measure formulation is Theorem 6.1(a) in the thesis and immediately precedes Question 8.7.",
+          "hypotheses": "Each fixed classical pattern is a permutation of a size k ≥ 2, and sizes n range over all nonnegative integers.",
+          "reviewer": "site-review-JclDQmkJmXeIkvKiLuqk-3GCi9NXZ0Y7qjIO-JAEHNE",
+          "scope": "The universal Question 8.7 includes Conjecture 6.10 of the thesis as the instance 1324. Liang–Sagan Questions 8.6(a) and 8.6(b) concern ordered pinnacle fibres. Conjecture 8.8 concerns unsigned Stirling numbers of the first kind.",
+          "source_statement": "Elvey Price, Selected Problems in Enumerative Combinatorics, September 2018, §6.3.2, printed p. 227 (PDF page 235). Liang–Sagan, arXiv:2408.02782v2, §8.2, Question 8.7, printed and PDF p. 35."
+        },
+        "dependencies": "The target uses Mathlib finite permutations and real measure integration. The source review uses the 2018 thesis, the fixed Liang–Sagan v2 restatement and Vatter v4.",
+        "domains": "Finite permutations of size k or n, natural-number avoidance counts and nonnegative Borel measures on the real line with zero mass below zero.",
+        "evidence": {
+          "audit_sha256": "458f1d8d626776ca57407fbbf7013496e1ac03405eb878ff6caa1218f189e188",
+          "owner_pull_request": 1,
+          "proposal_sha256": "5d61dcd786294d7b29dba43055a0be85f250ee5789ef9fe7fcbde58916dd6026"
+        },
+        "nonvacuity": "Pattern 12 qualifies and has count one at every size. The compiled check gives its unit point-mass representation.",
+        "preparer": "site-publication-ad863acfe36f0ba9f28cc9ffc7f6f656cce730d5",
+        "reviewer": "site-review-JclDQmkJmXeIkvKiLuqk-3GCi9NXZ0Y7qjIO-JAEHNE",
+        "source_sha256": "c6cdabe2e0b68e09cf70f38aa92ee6c8f70a9fee583e4df187c94676945671c0",
+        "target_digest": "afae138e5e1901c5db44800b80eb7b56828142978882ab7622f901b6234599f4"
+      },
       "source": {
         "authors": [
           "Andrew Elvey Price"
@@ -34,7 +58,7 @@
         "revision": "ad863acfe36f0ba9f28cc9ffc7f6f656cce730d5",
         "sha256": "c6cdabe2e0b68e09cf70f38aa92ee6c8f70a9fee583e4df187c94676945671c0"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "afae138e5e1901c5db44800b80eb7b56828142978882ab7622f901b6234599f4"
     }
   }
