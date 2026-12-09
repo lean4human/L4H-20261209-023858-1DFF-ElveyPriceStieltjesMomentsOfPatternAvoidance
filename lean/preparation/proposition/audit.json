@@ -1,0 +1,61 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "A nonempty pattern cannot occur at size zero, and an occurrence at size equal to the pattern length uses every position.",
+      "clause": "classical-containment",
+      "conclusion": "The predicate expresses the existence of an occurrence with the correct relative order.",
+      "definitions": "Fin k and Fin n are order-isomorphic to the respective one-based index sets. An order embedding is precisely a choice of strictly increasing positions.",
+      "dependencies": "Uses finite permutations, strict comparison and order embeddings.",
+      "hypotheses": "The input permutations are bijections on their finite ordered ground sets.",
+      "nonvacuity": "The identity permutation on two letters contains the increasing pattern 12.",
+      "quantifiers": "For fixed pattern and permutation, there exists an increasing position embedding for which all pairwise strict value comparisons agree.",
+      "scope_and_credit": "Liang–Sagan v2 §6.3, printed p. 23, and Elvey Price’s thesis §3.1 use classical containment.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At n = 0 the unique empty permutation avoids every pattern allowed by the target. At sizes below k, every permutation avoids the pattern.",
+      "clause": "avoidance-count",
+      "conclusion": "The definition returns the ordinary, unweighted number of classical avoiders.",
+      "definitions": "The avoidance class is the subtype cut out by the negated occurrence predicate. Nat.card counts this finite subtype.",
+      "dependencies": "Uses the audited classical containment definition and finite cardinality.",
+      "hypotheses": "The ambient set is the permutation group on Fin n.",
+      "nonvacuity": "The independent CheckTarget.lean compilation verifies a₀ = 1 for every eligible pattern.",
+      "quantifiers": "The same pattern is fixed while n ranges over all natural numbers.",
+      "scope_and_credit": "Liang–Sagan v2 §6.3 defines Avₙ and Question 8.7 explicitly starts the avoidance sequence at n = 0.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "An atom at zero is allowed. The zeroth power is 1, including at zero, and the zeroth count forces mass 1.",
+      "clause": "stieltjes-moments",
+      "conclusion": "For every order, the integral on ℝ equals the natural count cast to ℝ. Concentration on the closed nonnegative half-line makes this the stated integral there.",
+      "definitions": "Measure ℝ is a nonnegative Borel measure. Zero measure of Set.Iio 0 gives concentration on [0, ∞). Each power is integrable and has the specified real moment.",
+      "dependencies": "Uses Mathlib’s Borel measure and Bochner integral on the real line.",
+      "hypotheses": "Nonnegative support and finite moments are part of the representation. Finiteness follows at order zero for this sequence, and is also expressed by integrability of the zeroth power.",
+      "nonvacuity": "The independently compiled pattern-12 special case uses the unit Dirac mass at 1 and verifies all powers.",
+      "quantifiers": "One measure witness precedes the universal quantifier over natural n.",
+      "scope_and_credit": "Elvey Price’s thesis Theorem 6.1(a), printed p. 214, and the definition just before Liang–Sagan Question 8.7, printed p. 35.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Lengths 0 and 1 are outside the question. The pattern 1324 and all larger lengths are included.",
+      "clause": "universal-question",
+      "conclusion": "The frozen proposition gives the affirmative direction of the source question and admits a proof or a refutation.",
+      "definitions": "The target combines the avoidance count and moment predicate for one fixed pattern at a time.",
+      "dependencies": "Uses the three audited clauses. The thesis and Bostan et al. give written partial cases.",
+      "hypotheses": "The pattern length has lower bound two and no upper bound. The avoider size ranges from zero without a relation to k.",
+      "nonvacuity": "The length-two pattern 12 meets the hypothesis and its moment representation has been checked in Lean.",
+      "quantifiers": "For every length k ≥ 2 and every pattern of that length, the moment representation is required.",
+      "scope_and_credit": "Andrew Elvey Price, 2018 thesis §6.3.2, p. 227 (PDF page 235). Liang and Sagan restate it in arXiv:2408.02782v2, Question 8.7, p. 35. Vatter v4 restates it in Question 2.7.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "5d61dcd786294d7b29dba43055a0be85f250ee5789ef9fe7fcbde58916dd6026",
+  "repository": "lean4human/L4H-20261209-023858-1DFF-ElveyPriceStieltjesMomentsOfPatternAvoidance",
+  "reviewer_operation": "site-review-JclDQmkJmXeIkvKiLuqk-3GCi9NXZ0Y7qjIO-JAEHNE",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The four clauses cover precisely the source’s classical occurrence relation, cardinality of its complement, one measure for all nonnegative orders, and universal pattern range starting at length two. The frozen README and both publication languages encode the same statement. The original September 2018 thesis credits Andrew Elvey Price and locates the question at §6.3.2, p. 227. The neighboring 1324 conjecture and the small-pattern written results cover specific instances.",
+  "source_digest": "c6cdabe2e0b68e09cf70f38aa92ee6c8f70a9fee583e4df187c94676945671c0",
+  "target_id": "proposition"
+}
