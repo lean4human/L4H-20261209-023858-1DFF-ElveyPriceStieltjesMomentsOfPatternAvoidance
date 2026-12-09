@@ -9,5 +9,33 @@
   "harness_revision": "3c7feca4c5b3db77c2eb837228d8c3240ce17095",
   "repository": "lean4human/L4H-20261209-023858-1DFF-ElveyPriceStieltjesMomentsOfPatternAvoidance",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Fix a single classical permutation pattern $\\sigma\\in S_k$ of length $k\\ge 2$. For each $n\\ge 0$, let $a_n=|\\operatorname{Av}_n(\\sigma)|$, the number of permutations in $S_n$ that avoid $\\sigma$. Is $(a_n)_{n\\ge 0}$ always a Stieltjes moment sequence? In other words, for every such $\\sigma$, does there exist a nonnegative Borel measure $\\mu$ supported on $[0,\\infty)$ whose $n$th moment equals $a_n$ for every $n\\ge 0$? The required identity is\n$$\na_n=\\int_{[0,\\infty)} x^n\\,d\\mu(x)\\qquad(n\\ge 0)\n$$",
+          "title": "Elvey Price’s question on Stieltjes moments of permutation avoidance counts",
+          "value": "An affirmative answer represents the counts for each principal permutation class by the moments of one measure. It would imply log-convexity of every such sequence and nonnegativity of all its Hankel minors."
+        },
+        "zh": {
+          "statement": "固定一个长度为 $k\\ge 2$ 的经典排列禁形 $\\sigma\\in S_k$。对每个 $n\\ge 0$，令 $a_n=|\\operatorname{Av}_n(\\sigma)|$ 为 $S_n$ 中规避 $\\sigma$ 的排列数。序列 $(a_n)_{n\\ge 0}$ 总是 Stieltjes 矩序列吗？也就是说，对每个这样的 $\\sigma$，是否都存在支撑在 $[0,\\infty)$ 上的非负 Borel 测度 $\\mu$，使得它的每个 $n$ 阶矩都等于 $a_n$？所求等式为\n$$\na_n=\\int_{[0,\\infty)} x^n\\,d\\mu(x)\\qquad(n\\ge 0)\n$$",
+          "title": "Elvey Price 的经典禁形规避计数的 Stieltjes 矩问题",
+          "value": "肯定答案将把每个由单一禁形定义的排列类的计数表示为同一个测度的各阶矩，并推出每个计数序列的对数凸性及其 Hankel 矩阵所有子式的非负性。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Andrew Elvey Price"
+        ],
+        "locator": "Liang–Sagan, arXiv:2408.02782v2, §8.2, Question 8.7, p. 35. Classical containment is defined in §6.3, p. 23. Question 8.7 credits Elvey Price [Elv18].",
+        "path": "README.md",
+        "prior_credit": "Liang and Sagan credit Andrew Elvey Price for posing the question in his 2018 thesis. They report affirmative cases for pattern lengths two through four apart from the class with the same avoidance counts as 1324, for which they give no answer.",
+        "revision": "ad863acfe36f0ba9f28cc9ffc7f6f656cce730d5",
+        "sha256": "c6cdabe2e0b68e09cf70f38aa92ee6c8f70a9fee583e4df187c94676945671c0"
+      },
+      "state": "preparing",
+      "target_digest": "afae138e5e1901c5db44800b80eb7b56828142978882ab7622f901b6234599f4"
+    }
+  }
 }
